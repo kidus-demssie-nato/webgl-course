@@ -3,6 +3,25 @@ var gl = canvas.getContext("webgl2");
 if (!gl) {
   throw new console.error("couldnt get canvs");
 }
+
+function resizeCanvasToDisplaySize(canvas) {
+  // Lookup the size the browser is displaying the canvas in CSS pixels.
+  const displayWidth  = canvas.clientWidth;
+  const displayHeight = canvas.clientHeight;
+
+  // Check if the canvas is not the same size.
+  const needResize = canvas.width  !== displayWidth ||
+  canvas.height !== displayHeight;
+
+  if (needResize) {
+    // Make the canvas the same size
+    canvas.width  = displayWidth;
+    canvas.height = displayHeight;
+  }
+
+  return needResize;
+}
+
 var vertexShaderSource = `#version 300 es
 in vec4 a_postion;
 
@@ -50,6 +69,21 @@ var positionData = [0, 0, 0, 0.5, 0.7, 0];
 
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positionData), gl.STATIC_DRAW);
 
-var vao = gl.createVertexArray()
+var vao = gl.createVertexArray();
 
-gl.bindVertex
+//gl.bindVertexArray(vao);
+gl.enableVertexAttribArray(positionattributeLocation);
+
+gl.vertexAttribPointer(positionattributeLocation, 2, gl.FLOAT, false, 0, 0);
+
+resizeCanvasToDisplaySize(gl.canvas)
+
+gl.viewport(0,0,gl.canvas.width,gl.canvas.height)
+
+gl.clearColor(0,0,0,0)
+gl.clear(gl.COLOR_BUFFER_BIT)
+
+gl.useProgram(program)
+//gl.bindVertexArray(vao)
+
+gl.drawArrays(gl.TRIANGLES,0,3)
